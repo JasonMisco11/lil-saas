@@ -8,8 +8,15 @@ import {
   Eye,
   DollarSign,
   BarChart3,
+  Activity,
+  ShoppingBag,
 } from "lucide-react";
-import { Sparkline } from "@/components/ui/Sparkline";
+import {
+  AreaChart,
+  BarChart,
+  DoughnutChart,
+  SparklineChart,
+} from "@/components/ui/Charts";
 import { products, dashboardMetrics, formatNumber } from "@/lib/mockData";
 import Link from "next/link";
 
@@ -23,6 +30,7 @@ export default function DashboardPage() {
       icon: <Package className="w-5 h-5" />,
       trend: [10, 15, 12, 18, 22, 20, 28, 32, 30, 35],
       color: "#3b82f6",
+      bgClass: "from-blue-500/10 to-blue-500/5",
     },
     {
       label: "Winning Products",
@@ -32,6 +40,7 @@ export default function DashboardPage() {
       icon: <TrendingUp className="w-5 h-5" />,
       trend: [5, 8, 6, 10, 12, 14, 13, 18, 22, 25],
       color: "#8b5cf6",
+      bgClass: "from-violet-500/10 to-violet-500/5",
     },
     {
       label: "Ads Analyzed",
@@ -41,6 +50,7 @@ export default function DashboardPage() {
       icon: <Eye className="w-5 h-5" />,
       trend: [20, 25, 22, 30, 35, 32, 38, 42, 45, 50],
       color: "#06b6d4",
+      bgClass: "from-cyan-500/10 to-cyan-500/5",
     },
     {
       label: "Avg. ROI",
@@ -50,6 +60,7 @@ export default function DashboardPage() {
       icon: <DollarSign className="w-5 h-5" />,
       trend: [15, 18, 20, 22, 25, 28, 30, 35, 38, 42],
       color: "#10b981",
+      bgClass: "from-emerald-500/10 to-emerald-500/5",
     },
   ];
 
@@ -59,39 +70,40 @@ export default function DashboardPage() {
     {
       action: "New winning product detected",
       product: "LED Galaxy Projector",
-      time: "2 hours ago",
+      time: "2h ago",
       type: "success",
     },
     {
       action: "Competitor launched new ad",
       product: "TrendyFinds Store",
-      time: "4 hours ago",
+      time: "4h ago",
       type: "warning",
     },
     {
       action: "Product score increased",
       product: "Mini Drone Camera",
-      time: "6 hours ago",
+      time: "6h ago",
       type: "info",
     },
     {
-      action: "Saturation alert",
+      action: "Saturation alert triggered",
       product: "Cloud Slides Sandals",
-      time: "8 hours ago",
+      time: "8h ago",
       type: "danger",
     },
     {
-      action: "New trending product",
+      action: "New trending product found",
       product: "Smart Water Bottle",
-      time: "12 hours ago",
+      time: "12h ago",
       type: "success",
     },
   ];
 
   return (
-    <div style={{ animation: "fadeInUp 0.5s ease forwards" }}>
+    <div className="animate-fadeInUp">
+      {/* Page header */}
       <div className="mb-8">
-        <h1 className="text-2xl lg:text-3xl font-bold font-display">
+        <h1 className="text-2xl lg:text-3xl font-extrabold font-display tracking-tight">
           Dashboard
         </h1>
         <p className="text-sm mt-1" style={{ color: "var(--text-secondary)" }}>
@@ -99,27 +111,31 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      {/* Metrics Grid */}
+      {/* KPI Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
         {metrics.map((m, i) => (
           <div
             key={i}
-            className="rounded-2xl p-5 border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg group relative overflow-hidden"
+            className="group relative rounded-2xl p-5 border transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl overflow-hidden card-shine"
             style={{
               background: "var(--bg-card)",
               borderColor: "var(--border-color)",
+              boxShadow: "var(--shadow-card)",
             }}
           >
-            <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-500 to-accent-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-            <div className="flex items-center justify-between mb-3">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-500 to-accent-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="flex items-center justify-between mb-4">
               <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center text-brand-500"
-                style={{ background: "rgba(59, 130, 246, 0.08)" }}
+                className="w-11 h-11 rounded-xl flex items-center justify-center"
+                style={{
+                  background: `linear-gradient(135deg, ${m.color}18, ${m.color}08)`,
+                  color: m.color,
+                }}
               >
                 {m.icon}
               </div>
               <div
-                className={`flex items-center gap-1 text-xs font-semibold ${m.up ? "text-emerald-500" : "text-red-500"}`}
+                className={`flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-lg ${m.up ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500"}`}
               >
                 {m.up ? (
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -129,129 +145,188 @@ export default function DashboardPage() {
                 {m.change}
               </div>
             </div>
-            <p className="text-2xl font-bold font-display mb-1">{m.value}</p>
+            <p className="text-3xl font-extrabold font-display tracking-tight mb-1">
+              {m.value}
+            </p>
             <div className="flex items-center justify-between">
-              <p className="text-xs" style={{ color: "var(--text-muted)" }}>
+              <p
+                className="text-xs font-medium"
+                style={{ color: "var(--text-muted)" }}
+              >
                 {m.label}
               </p>
-              <Sparkline
+              <SparklineChart
                 data={m.trend}
                 color={m.color}
-                width={60}
-                height={22}
+                width={80}
+                height={28}
               />
             </div>
           </div>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Top Winning Products */}
+      {/* Charts Row */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        {/* Revenue Trend Chart */}
         <div
           className="lg:col-span-2 rounded-2xl border p-6"
           style={{
             background: "var(--bg-card)",
             borderColor: "var(--border-color)",
+            boxShadow: "var(--shadow-card)",
           }}
         >
-          <div className="flex items-center justify-between mb-5">
-            <h2 className="text-lg font-semibold font-display">
-              Top Winning Products
-            </h2>
-            <Link
-              href="/dashboard/trending"
-              className="text-sm text-brand-500 font-medium hover:text-brand-600 flex items-center gap-1"
-            >
-              View All <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h2 className="text-lg font-bold font-display">Revenue Trend</h2>
+              <p
+                className="text-xs mt-0.5"
+                style={{ color: "var(--text-muted)" }}
+              >
+                Monthly product performance overview
+              </p>
+            </div>
+            <div className="flex gap-2">
+              {["7D", "30D", "90D"].map((p, i) => (
+                <button
+                  key={p}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${i === 1 ? "bg-brand-500 text-white shadow-md" : ""}`}
+                  style={
+                    i !== 1
+                      ? {
+                          background: "var(--bg-tertiary)",
+                          color: "var(--text-muted)",
+                        }
+                      : {}
+                  }
+                >
+                  {p}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead>
-                <tr>
-                  <th
-                    className="text-left text-xs font-semibold uppercase tracking-wider pb-3"
-                    style={{ color: "var(--text-muted)" }}
-                  >
-                    Product
-                  </th>
-                  <th
-                    className="text-left text-xs font-semibold uppercase tracking-wider pb-3"
-                    style={{ color: "var(--text-muted)" }}
-                  >
-                    Score
-                  </th>
-                  <th
-                    className="text-left text-xs font-semibold uppercase tracking-wider pb-3 hidden md:table-cell"
-                    style={{ color: "var(--text-muted)" }}
-                  >
-                    Orders
-                  </th>
-                  <th
-                    className="text-left text-xs font-semibold uppercase tracking-wider pb-3 hidden md:table-cell"
-                    style={{ color: "var(--text-muted)" }}
-                  >
-                    Trend
-                  </th>
-                  <th
-                    className="text-left text-xs font-semibold uppercase tracking-wider pb-3"
-                    style={{ color: "var(--text-muted)" }}
-                  >
-                    Profit
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {topProducts.map((p) => (
-                  <tr
-                    key={p.id}
-                    className="border-t transition-colors hover:bg-brand-500/3"
-                    style={{ borderColor: "var(--border-color)" }}
-                  >
-                    <td className="py-3">
-                      <Link
-                        href={`/dashboard/product/${p.id}`}
-                        className="flex items-center gap-3 hover:text-brand-500 transition-colors"
-                      >
-                        <span className="text-xl">{p.image}</span>
-                        <div>
-                          <p className="text-sm font-medium">{p.name}</p>
-                          <p
-                            className="text-xs"
-                            style={{ color: "var(--text-muted)" }}
-                          >
-                            {p.category}
-                          </p>
-                        </div>
-                      </Link>
-                    </td>
-                    <td className="py-3">
-                      <span
-                        className={`inline-flex items-center justify-center w-10 h-10 rounded-full text-sm font-bold border-2 ${p.score >= 80 ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/30" : p.score >= 60 ? "bg-amber-500/10 text-amber-500 border-amber-500/30" : "bg-red-500/10 text-red-500 border-red-500/30"}`}
-                      >
-                        {p.score}
-                      </span>
-                    </td>
-                    <td
-                      className="py-3 text-sm hidden md:table-cell"
-                      style={{ color: "var(--text-secondary)" }}
-                    >
-                      {formatNumber(p.orders)}
-                    </td>
-                    <td className="py-3 hidden md:table-cell">
-                      <Sparkline
-                        data={p.trend}
-                        color={p.score >= 80 ? "#10b981" : "#f59e0b"}
-                      />
-                    </td>
-                    <td className="py-3 text-sm font-semibold text-emerald-500">
-                      {p.profit}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <AreaChart
+            labels={[
+              "Jan",
+              "Feb",
+              "Mar",
+              "Apr",
+              "May",
+              "Jun",
+              "Jul",
+              "Aug",
+              "Sep",
+              "Oct",
+              "Nov",
+              "Dec",
+            ]}
+            datasets={[
+              {
+                label: "Revenue",
+                data: [
+                  42000, 48000, 55000, 61000, 58000, 72000, 85000, 92000, 88000,
+                  105000, 118000, 135000,
+                ],
+                borderColor: "#3b82f6",
+                bgFrom: "rgba(59, 130, 246, 0.2)",
+                bgTo: "rgba(59, 130, 246, 0.01)",
+              },
+              {
+                label: "Ad Spend",
+                data: [
+                  12000, 15000, 18000, 20000, 19000, 24000, 28000, 30000, 27000,
+                  32000, 35000, 38000,
+                ],
+                borderColor: "#8b5cf6",
+                bgFrom: "rgba(139, 92, 246, 0.15)",
+                bgTo: "rgba(139, 92, 246, 0.01)",
+              },
+            ]}
+            height={280}
+            showLegend={true}
+          />
+        </div>
+
+        {/* Platform Distribution */}
+        <div
+          className="rounded-2xl border p-6"
+          style={{
+            background: "var(--bg-card)",
+            borderColor: "var(--border-color)",
+            boxShadow: "var(--shadow-card)",
+          }}
+        >
+          <h2 className="text-lg font-bold font-display mb-2">
+            Platform Split
+          </h2>
+          <p className="text-xs mb-4" style={{ color: "var(--text-muted)" }}>
+            Ad distribution by platform
+          </p>
+          <DoughnutChart
+            labels={["Facebook", "TikTok", "Instagram", "Google"]}
+            data={[42, 28, 20, 10]}
+            colors={["#3b82f6", "#8b5cf6", "#ec4899", "#10b981"]}
+            height={260}
+            centerText="892K"
+            centerSubtext="Total Ads"
+          />
+        </div>
+      </div>
+
+      {/* Ad Performance Bar Chart + Activity */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <div
+          className="lg:col-span-2 rounded-2xl border p-6"
+          style={{
+            background: "var(--bg-card)",
+            borderColor: "var(--border-color)",
+            boxShadow: "var(--shadow-card)",
+          }}
+        >
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h2 className="text-lg font-bold font-display">
+                Winning Products by Category
+              </h2>
+              <p
+                className="text-xs mt-0.5"
+                style={{ color: "var(--text-muted)" }}
+              >
+                Products with score 80+ per category
+              </p>
+            </div>
           </div>
+          <BarChart
+            labels={[
+              "Home",
+              "Tech",
+              "Health",
+              "Fashion",
+              "Fitness",
+              "Kitchen",
+              "Pets",
+              "Beauty",
+            ]}
+            datasets={[
+              {
+                label: "Products",
+                data: [45, 38, 32, 28, 24, 22, 18, 15],
+                backgroundColor: [
+                  "#3b82f6",
+                  "#8b5cf6",
+                  "#06b6d4",
+                  "#ec4899",
+                  "#10b981",
+                  "#f59e0b",
+                  "#ef4444",
+                  "#f97316",
+                ],
+                borderRadius: 10,
+              },
+            ]}
+            height={260}
+          />
         </div>
 
         {/* Recent Activity */}
@@ -260,16 +335,21 @@ export default function DashboardPage() {
           style={{
             background: "var(--bg-card)",
             borderColor: "var(--border-color)",
+            boxShadow: "var(--shadow-card)",
           }}
         >
-          <h2 className="text-lg font-semibold font-display mb-5">
-            Recent Activity
-          </h2>
+          <div className="flex items-center justify-between mb-5">
+            <h2 className="text-lg font-bold font-display">Activity</h2>
+            <Activity
+              className="w-4 h-4"
+              style={{ color: "var(--text-muted)" }}
+            />
+          </div>
           <div className="space-y-4">
             {recentActivity.map((a, i) => (
-              <div key={i} className="flex items-start gap-3">
+              <div key={i} className="flex items-start gap-3 group">
                 <div
-                  className={`w-2 h-2 rounded-full mt-2 shrink-0 ${a.type === "success" ? "bg-emerald-500" : a.type === "warning" ? "bg-amber-500" : a.type === "danger" ? "bg-red-500" : "bg-brand-500"}`}
+                  className={`w-2.5 h-2.5 rounded-full mt-1.5 shrink-0 ring-4 ${a.type === "success" ? "bg-emerald-500 ring-emerald-500/20" : a.type === "warning" ? "bg-amber-500 ring-amber-500/20" : a.type === "danger" ? "bg-red-500 ring-red-500/20" : "bg-brand-500 ring-brand-500/20"}`}
                 />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium">{a.action}</p>
@@ -278,7 +358,7 @@ export default function DashboardPage() {
                   </p>
                 </div>
                 <span
-                  className="text-xs shrink-0"
+                  className="text-xs shrink-0 font-medium"
                   style={{ color: "var(--text-muted)" }}
                 >
                   {a.time}
@@ -286,44 +366,122 @@ export default function DashboardPage() {
               </div>
             ))}
           </div>
+        </div>
+      </div>
 
-          {/* Quick Stats */}
-          <div
-            className="mt-6 pt-5 border-t space-y-3"
-            style={{ borderColor: "var(--border-color)" }}
+      {/* Top Products Table */}
+      <div
+        className="rounded-2xl border p-6"
+        style={{
+          background: "var(--bg-card)",
+          borderColor: "var(--border-color)",
+          boxShadow: "var(--shadow-card)",
+        }}
+      >
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h2 className="text-lg font-bold font-display">
+              Top Winning Products
+            </h2>
+            <p
+              className="text-xs mt-0.5"
+              style={{ color: "var(--text-muted)" }}
+            >
+              Highest scoring products this week
+            </p>
+          </div>
+          <Link
+            href="/dashboard/trending"
+            className="text-sm text-brand-500 font-semibold hover:text-brand-600 flex items-center gap-1 transition-colors"
           >
-            <h3 className="text-sm font-semibold">Today's Highlights</h3>
-            {[
-              {
-                label: "New products found",
-                value: "47",
-                icon: <Package className="w-4 h-4 text-brand-500" />,
-              },
-              {
-                label: "Ads analyzed",
-                value: "2.3K",
-                icon: <BarChart3 className="w-4 h-4 text-accent-500" />,
-              },
-              {
-                label: "Alerts triggered",
-                value: "8",
-                icon: <TrendingUp className="w-4 h-4 text-emerald-500" />,
-              },
-            ].map((s, i) => (
-              <div key={i} className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  {s.icon}
-                  <span
-                    className="text-sm"
+            View All <ArrowUpRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[600px]">
+            <thead>
+              <tr
+                className="border-b"
+                style={{ borderColor: "var(--border-color)" }}
+              >
+                {[
+                  "Product",
+                  "Score",
+                  "Orders",
+                  "Revenue",
+                  "Trend",
+                  "Profit",
+                ].map((h) => (
+                  <th
+                    key={h}
+                    className="text-left text-xs font-bold uppercase tracking-wider pb-4 pr-4"
+                    style={{ color: "var(--text-muted)" }}
+                  >
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {topProducts.map((p) => (
+                <tr
+                  key={p.id}
+                  className="border-b transition-colors"
+                  style={{ borderColor: "var(--border-subtle)" }}
+                >
+                  <td className="py-4 pr-4">
+                    <Link
+                      href={`/dashboard/product/${p.id}`}
+                      className="flex items-center gap-3 hover:text-brand-500 transition-colors group"
+                    >
+                      <span className="text-2xl group-hover:scale-110 transition-transform">
+                        {p.image}
+                      </span>
+                      <div>
+                        <p className="text-sm font-semibold">{p.name}</p>
+                        <p
+                          className="text-xs"
+                          style={{ color: "var(--text-muted)" }}
+                        >
+                          {p.category}
+                        </p>
+                      </div>
+                    </Link>
+                  </td>
+                  <td className="py-4 pr-4">
+                    <span
+                      className={`inline-flex items-center justify-center w-11 h-11 rounded-xl text-sm font-bold border-2 ${p.score >= 80 ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/30" : p.score >= 60 ? "bg-amber-500/10 text-amber-500 border-amber-500/30" : "bg-red-500/10 text-red-500 border-red-500/30"}`}
+                    >
+                      {p.score}
+                    </span>
+                  </td>
+                  <td
+                    className="py-4 pr-4 text-sm font-medium"
                     style={{ color: "var(--text-secondary)" }}
                   >
-                    {s.label}
-                  </span>
-                </div>
-                <span className="text-sm font-semibold">{s.value}</span>
-              </div>
-            ))}
-          </div>
+                    {formatNumber(p.orders)}
+                  </td>
+                  <td
+                    className="py-4 pr-4 text-sm font-medium"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
+                    {p.revenue}
+                  </td>
+                  <td className="py-4 pr-4">
+                    <SparklineChart
+                      data={p.trend}
+                      color={p.score >= 80 ? "#10b981" : "#f59e0b"}
+                      width={80}
+                      height={28}
+                    />
+                  </td>
+                  <td className="py-4 text-sm font-bold text-emerald-500">
+                    {p.profit}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

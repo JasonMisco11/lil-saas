@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, Lock, ArrowRight, Sun, Moon } from "lucide-react";
+import { Mail, Lock, ArrowRight, Sun, Moon, Sparkles } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 
 export default function LoginPage() {
@@ -12,16 +12,34 @@ export default function LoginPage() {
       className="min-h-screen flex items-center justify-center relative overflow-hidden px-4"
       style={{ background: "var(--bg-primary)" }}
     >
-      {/* BG decorations */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-3xl opacity-20 pointer-events-none bg-brand-500" />
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full blur-3xl opacity-15 pointer-events-none bg-accent-500" />
+      {/* Animated background blobs */}
+      <div
+        className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full blur-3xl opacity-25 pointer-events-none animate-blob"
+        style={{ background: "linear-gradient(135deg, #3b82f6, #06b6d4)" }}
+      />
+      <div
+        className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full blur-3xl opacity-20 pointer-events-none animate-blob"
+        style={{
+          background: "linear-gradient(135deg, #8b5cf6, #ec4899)",
+          animationDelay: "3s",
+        }}
+      />
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-3xl opacity-10 pointer-events-none animate-blob"
+        style={{
+          background: "linear-gradient(135deg, #f59e0b, #ef4444)",
+          animationDelay: "5s",
+        }}
+      />
 
+      {/* Theme toggle */}
       <button
         onClick={toggleTheme}
-        className="fixed bottom-6 right-6 z-50 p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110 cursor-pointer"
+        className="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110 cursor-pointer"
         style={{
           background: "var(--bg-card)",
           border: "1px solid var(--border-color)",
+          boxShadow: "var(--shadow-elevated)",
         }}
       >
         {theme === "light" ? (
@@ -31,16 +49,16 @@ export default function LoginPage() {
         )}
       </button>
 
-      <div
-        className="w-full max-w-md relative z-10"
-        style={{ animation: "fadeInUp 0.6s ease forwards" }}
-      >
+      <div className="w-full max-w-md relative z-10 animate-fadeInUp">
         {/* Logo */}
-        <Link href="/" className="flex items-center justify-center gap-2 mb-8">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center text-white font-bold">
+        <Link
+          href="/"
+          className="flex items-center justify-center gap-2.5 mb-10"
+        >
+          <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500 to-accent-600 flex items-center justify-center text-white font-bold text-lg shadow-xl shadow-brand-500/25">
             S
           </div>
-          <span className="text-2xl font-bold font-display">
+          <span className="text-2xl font-extrabold font-display tracking-tight">
             Spy
             <span className="bg-gradient-to-r from-brand-500 to-accent-500 bg-clip-text text-transparent">
               Drop
@@ -48,15 +66,21 @@ export default function LoginPage() {
           </span>
         </Link>
 
-        {/* Card */}
+        {/* Login Card */}
         <div
-          className="rounded-2xl p-8 border backdrop-blur-xl shadow-2xl"
+          className="rounded-3xl p-8 border shadow-2xl backdrop-blur-xl relative overflow-hidden"
           style={{
-            background: "var(--bg-glass)",
+            background: "var(--bg-glass-strong)",
             borderColor: "var(--border-color)",
+            boxShadow: "var(--shadow-elevated)",
           }}
         >
-          <h1 className="text-2xl font-bold text-center mb-2">Welcome Back</h1>
+          {/* Top accent line */}
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-500 via-accent-500 to-pink-500" />
+
+          <h1 className="text-2xl font-extrabold text-center mb-1 font-display">
+            Welcome Back
+          </h1>
           <p
             className="text-center text-sm mb-8"
             style={{ color: "var(--text-secondary)" }}
@@ -67,10 +91,10 @@ export default function LoginPage() {
           {/* Social login */}
           <div className="grid grid-cols-2 gap-3 mb-6">
             <button
-              className="flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium transition-all hover:-translate-y-0.5 cursor-pointer"
+              className="flex items-center justify-center gap-2.5 py-3 rounded-xl text-sm font-semibold transition-all hover:-translate-y-0.5 hover:shadow-md cursor-pointer border"
               style={{
-                background: "var(--bg-tertiary)",
-                border: "1px solid var(--border-color)",
+                background: "var(--bg-card)",
+                borderColor: "var(--border-color)",
               }}
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -94,10 +118,10 @@ export default function LoginPage() {
               Google
             </button>
             <button
-              className="flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium transition-all hover:-translate-y-0.5 cursor-pointer"
+              className="flex items-center justify-center gap-2.5 py-3 rounded-xl text-sm font-semibold transition-all hover:-translate-y-0.5 hover:shadow-md cursor-pointer border"
               style={{
-                background: "var(--bg-tertiary)",
-                border: "1px solid var(--border-color)",
+                background: "var(--bg-card)",
+                borderColor: "var(--border-color)",
               }}
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -107,12 +131,15 @@ export default function LoginPage() {
             </button>
           </div>
 
-          <div className="flex items-center gap-3 mb-6">
+          <div className="flex items-center gap-4 mb-6">
             <div
               className="flex-1 h-px"
               style={{ background: "var(--border-color)" }}
             />
-            <span className="text-xs" style={{ color: "var(--text-muted)" }}>
+            <span
+              className="text-xs font-medium"
+              style={{ color: "var(--text-muted)" }}
+            >
               or continue with email
             </span>
             <div
@@ -121,48 +148,48 @@ export default function LoginPage() {
             />
           </div>
 
-          <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+          <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
             <div>
-              <label className="block text-sm font-medium mb-1.5">Email</label>
+              <label className="block text-sm font-semibold mb-2">Email</label>
               <div className="relative">
                 <Mail
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4"
                   style={{ color: "var(--text-muted)" }}
                 />
                 <input
                   type="email"
                   placeholder="you@example.com"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl text-sm transition-all focus:ring-2 focus:ring-brand-500/30"
+                  className="w-full pl-11 pr-4 py-3.5 rounded-xl text-sm transition-all focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 border"
                   style={{
-                    background: "var(--bg-tertiary)",
-                    border: "1px solid var(--border-color)",
+                    background: "var(--input-bg)",
+                    borderColor: "var(--border-color)",
                     color: "var(--text-primary)",
                   }}
                 />
               </div>
             </div>
             <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-sm font-medium">Password</label>
+              <div className="flex items-center justify-between mb-2">
+                <label className="block text-sm font-semibold">Password</label>
                 <a
                   href="#"
-                  className="text-xs text-brand-500 hover:text-brand-600"
+                  className="text-xs font-semibold text-brand-500 hover:text-brand-600 transition-colors"
                 >
                   Forgot password?
                 </a>
               </div>
               <div className="relative">
                 <Lock
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4"
                   style={{ color: "var(--text-muted)" }}
                 />
                 <input
                   type="password"
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl text-sm transition-all focus:ring-2 focus:ring-brand-500/30"
+                  className="w-full pl-11 pr-4 py-3.5 rounded-xl text-sm transition-all focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 border"
                   style={{
-                    background: "var(--bg-tertiary)",
-                    border: "1px solid var(--border-color)",
+                    background: "var(--input-bg)",
+                    borderColor: "var(--border-color)",
                     color: "var(--text-primary)",
                   }}
                 />
@@ -170,20 +197,20 @@ export default function LoginPage() {
             </div>
             <Link
               href="/dashboard"
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-brand-500 to-accent-500 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all hover:shadow-lg hover:shadow-brand-500/25 hover:-translate-y-0.5 mt-2"
+              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-500 to-accent-600 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-brand-500/25 hover:shadow-xl hover:shadow-brand-500/30 hover:-translate-y-0.5"
             >
               Sign In <ArrowRight className="w-4 h-4" />
             </Link>
           </form>
 
           <p
-            className="text-center text-sm mt-6"
+            className="text-center text-sm mt-7"
             style={{ color: "var(--text-secondary)" }}
           >
             Don't have an account?{" "}
             <Link
               href="/signup"
-              className="text-brand-500 font-medium hover:text-brand-600"
+              className="text-brand-500 font-bold hover:text-brand-600 transition-colors"
             >
               Sign up free
             </Link>
